@@ -1,18 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { Product } from '../types'
+import type { Product } from '../../types/product'
 import CategoryIcon from './CategoryIcon.vue'
+import { formatPrice } from '../../lib/format'
+import { stockStatus } from '../../lib/stock'
 
 const props = defineProps<{ product: Product }>()
 
-const price = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 })
-
-const status = computed(() => {
-  const { stock, min_stock } = props.product
-  if (stock === 0) return { label: 'Agotado', tone: 'text-out bg-out/10' }
-  if (stock <= min_stock) return { label: `Stock bajo: ${stock}`, tone: 'text-warn bg-warn/10' }
-  return { label: `${stock} disponibles`, tone: 'text-ok bg-ok/10' }
-})
+const status = computed(() => stockStatus(props.product))
 </script>
 
 <template>
@@ -28,7 +23,7 @@ const status = computed(() => {
       <h2 class="text-lg leading-snug font-semibold">{{ product.name }}</h2>
       <p class="text-sm text-muted">Para {{ product.compatibility }}</p>
       <div class="mt-auto flex items-end justify-between gap-2 border-t border-line pt-3">
-        <p class="text-2xl font-bold tracking-tight tabular-nums">{{ price.format(product.price_cop) }}</p>
+        <p class="text-2xl font-bold tracking-tight tabular-nums">{{ formatPrice(product.price_cop) }}</p>
         <p class="text-xs text-muted">Ref. {{ product.sku }}</p>
       </div>
     </div>
