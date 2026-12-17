@@ -19,11 +19,11 @@ before(async () => {
   for (const file of readdirSync(dir).sort()) await db.exec(readFileSync(new URL(file, dir), 'utf8'))
 })
 
-test('datos: 17 productos, 6 categorías, 2 con stock bajo y 1 agotado', async () => {
+test('datos: 15 productos, 6 categorías, 2 con stock bajo y 1 agotado', async () => {
   const [r] = await rows(`select count(*)::int as total, count(distinct category_id)::int as categorias,
     count(*) filter (where stock = 0)::int as agotados,
     count(*) filter (where stock > 0 and stock <= min_stock)::int as bajos from products`)
-  assert.deepEqual(r, { total: 17, categorias: 6, agotados: 1, bajos: 2 })
+  assert.deepEqual(r, { total: 15, categorias: 6, agotados: 1, bajos: 2 })
 })
 
 test('RLS activo en todas las tablas', async () => {
@@ -41,7 +41,7 @@ test('referencia única y precio no negativo', async () => {
 
 test('el público lee, pero no escribe en las tablas', async () => {
   await db.exec('set role anon')
-  assert.equal((await rows('select id from products')).length, 17)
+  assert.equal((await rows('select id from products')).length, 15)
   for (const t of ['categories', 'products', 'stock_movements']) {
     for (const sql of [`insert into ${t} default values`, `update ${t} set id = default`, `delete from ${t}`, `truncate ${t} cascade`]) {
       await assert.rejects(db.query(sql), /permission denied/, sql)
