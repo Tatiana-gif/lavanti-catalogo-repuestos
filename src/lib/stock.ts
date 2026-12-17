@@ -1,9 +1,19 @@
 import type { Product } from '../types/product'
 
-export function stockStatus({ stock, min_stock }: Pick<Product, 'stock' | 'min_stock'>) {
-  if (stock === 0) return { label: 'Agotado', tone: 'text-out bg-out/10' }
-  if (stock <= min_stock) return { label: `Stock bajo: ${stock}`, tone: 'text-warn bg-warn/10' }
-  return { label: `${stock} disponibles`, tone: 'text-ok bg-ok/10' }
+export type StockLevel = 'ok' | 'low' | 'out'
+
+export function stockLevel({ stock, min_stock }: Pick<Product, 'stock' | 'min_stock'>): StockLevel {
+  if (stock === 0) return 'out'
+  return stock <= min_stock ? 'low' : 'ok'
+}
+
+const tones: Record<StockLevel, string> = { ok: 'text-ok bg-ok-bg', low: 'text-warn bg-warn-bg', out: 'text-out bg-out-bg' }
+
+/** Texto y colores del estado. El texto siempre acompaña al color. */
+export function stockStatus(product: Pick<Product, 'stock' | 'min_stock'>) {
+  const level = stockLevel(product)
+  const label = level === 'out' ? 'Agotado' : level === 'low' ? `Stock bajo: ${product.stock}` : `${product.stock} disponibles`
+  return { level, label, tone: tones[level] }
 }
 
 export type MovementType = 'salida' | 'ajuste'
