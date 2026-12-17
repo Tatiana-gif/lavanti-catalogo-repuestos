@@ -1,15 +1,23 @@
 <script setup lang="ts">
 import CatalogView from './components/catalog/CatalogView.vue'
+import InventoryView from './components/inventory/InventoryView.vue'
 import AppFooter from './components/layout/AppFooter.vue'
 import AppHeader from './components/layout/AppHeader.vue'
 import AppNav from './components/layout/AppNav.vue'
+import { useView } from './composables/useView'
+
+const { view } = useView()
 </script>
 
 <template>
   <a href="#main" class="sr-only z-50 bg-surface p-3 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Saltar al contenido</a>
   <AppHeader />
+  <!-- El espacio inferior evita que el botón del asistente tape el final del contenido. -->
   <main id="main" class="mx-auto max-w-7xl px-4 pt-8 pb-44 md:px-6 md:pb-28">
-    <CatalogView />
+    <Transition name="fade" mode="out-in">
+      <CatalogView v-if="view === 'catalogo'" />
+      <InventoryView v-else />
+    </Transition>
     <AppFooter />
   </main>
   <AppNav variant="bottom" class="md:hidden" />
