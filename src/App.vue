@@ -16,7 +16,7 @@ const { query, category, visible, clear } = useCatalogFilter(products)
 
 <template>
   <AppHeader />
-  <main class="mx-auto max-w-6xl px-4 pt-8 pb-24 sm:px-6">
+  <main class="mx-auto max-w-6xl px-4 pt-8 pb-28 sm:px-6">
     <h1 class="text-3xl font-bold tracking-tight sm:text-5xl">Repuestos para tu moto</h1>
     <p class="mt-3 max-w-prose text-muted">Consulta referencias, precios y disponibilidad. Datos de ejemplo.</p>
     <CatalogFilters v-model:query="query" v-model:category="category" class="mt-6" />
