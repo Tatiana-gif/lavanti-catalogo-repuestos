@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import CatalogView from './components/catalog/CatalogView.vue'
+import ChatWidget from './components/chat/ChatWidget.vue'
 import InventoryView from './components/inventory/InventoryView.vue'
 import AppFooter from './components/layout/AppFooter.vue'
 import AppHeader from './components/layout/AppHeader.vue'
@@ -20,5 +21,6 @@ const { view } = useView()
     </Transition>
     <AppFooter />
   </main>
+  <ChatWidget />
   <AppNav variant="bottom" class="md:hidden" />
 </template>

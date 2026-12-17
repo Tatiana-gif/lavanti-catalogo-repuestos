@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import { POST } from '../api/chat.ts'
 
 const ask = (messages) => POST(new Request('http://x/api/chat', { method: 'POST', body: JSON.stringify({ messages }) }))
-const question = [{ role: 'user', text: '¿Precio de FRE-001?' }]
+const question = [{ role: 'user', text: '¿Precio de AGU-002?' }]
 
 beforeEach(() => {
   Object.assign(process.env, { GEMINI_API_KEY: 'clave-falsa', VITE_SUPABASE_URL: 'http://db.test', VITE_SUPABASE_PUBLISHABLE_KEY: 'pub' })
@@ -21,14 +21,14 @@ test('rechaza preguntas vacías, largas o con formato inválido', async () => {
 test('envía el catálogo a Gemini con la clave en la cabecera y no la devuelve', async () => {
   const fetch = mock.method(globalThis, 'fetch', async (url) =>
     String(url).startsWith('http://db.test')
-      ? Response.json([{ sku: 'FRE-001' }])
+      ? Response.json([{ sku: 'AGU-002' }])
       : Response.json({ candidates: [{ content: { parts: [{ text: 'Cuesta $95.000' }] } }] }))
   const body = await (await ask(question)).text()
   const [url, init] = fetch.mock.calls[1].arguments
   assert.deepEqual(JSON.parse(body), { reply: 'Cuesta $95.000' })
   assert.ok(!String(url).includes('clave-falsa') && !body.includes('clave-falsa'))
   assert.equal(init.headers['x-goog-api-key'], 'clave-falsa')
-  assert.match(init.body, /FRE-001/)
+  assert.match(init.body, /AGU-002/)
 })
 
 test('avisa si falta la clave o si Gemini falla', async () => {
