@@ -6,6 +6,7 @@ import { formatPrice } from '../../lib/format'
 import { stockStatus } from '../../lib/stock'
 
 const props = defineProps<{ product: Product }>()
+defineEmits<{ move: [] }>()
 
 const status = computed(() => stockStatus(props.product))
 </script>
@@ -26,6 +27,7 @@ const status = computed(() => stockStatus(props.product))
         <p class="text-2xl font-bold tracking-tight tabular-nums">{{ formatPrice(product.price_cop) }}</p>
         <p class="text-xs text-muted">Ref. {{ product.sku }}</p>
       </div>
+      <button type="button" class="min-h-11 cursor-pointer rounded-full border border-line text-sm font-semibold hover:border-accent" :aria-label="`Mover stock de ${product.name}`" @click="$emit('move')">Mover stock</button>
     </div>
   </article>
 </template>

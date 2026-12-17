@@ -1,17 +1,16 @@
-import { computed, ref } from 'vue'
-import { normalize } from '../lib/format'
+import { computed, ref, type Ref } from 'vue'
+import { matchesQuery } from '../lib/search'
 import type { Category, Product } from '../types/product'
 
-export function useCatalogFilter(products: Product[]) {
+export function useCatalogFilter(products: Ref<Product[]>) {
   const query = ref('')
   const category = ref<Category | null>(null)
 
-  const visible = computed(() => {
-    const q = normalize(query.value.trim())
-    return products.filter((p) =>
+  const visible = computed(() =>
+    products.value.filter((p) =>
       (!category.value || p.category === category.value) &&
-      normalize(`${p.name} ${p.sku} ${p.brand} ${p.compatibility}`).includes(q))
-  })
+      matchesQuery(`${p.name} ${p.sku} ${p.brand} ${p.compatibility}`, query.value))
+  )
 
   function clear() {
     query.value = ''
