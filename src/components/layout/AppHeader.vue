@@ -6,9 +6,9 @@ const { dark, toggle } = useTheme()
 </script>
 
 <template>
-  <header class="sticky top-0 z-30 bg-black text-white">
-    <div class="mx-auto flex h-16 max-w-7xl items-center gap-6 px-4 md:px-6">
-      <p class="text-lg font-extrabold tracking-tight">Lavanti <span class="text-[#a58bfa]">Repuestos</span></p>
+  <header class="sticky top-0 z-30 bg-black pt-[env(safe-area-inset-top)] text-white">
+    <div class="safe-x mx-auto flex h-16 max-w-7xl items-center gap-4 md:gap-6">
+      <p class="truncate text-lg font-extrabold tracking-tight">Lavanti <span class="text-[#a58bfa]">Repuestos</span></p>
       <AppNav variant="top" class="hidden h-full md:flex" />
       <button type="button" role="switch" :aria-checked="dark" aria-label="Modo oscuro" title="Modo oscuro" @click="toggle"
         class="ml-auto grid size-11 cursor-pointer place-items-center rounded-full text-[#c9c9d1] transition-colors duration-250 hover:bg-white/10 hover:text-white">

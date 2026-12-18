@@ -33,8 +33,15 @@
 @utility leaf-card { border-radius: 28px 0 28px 0; }
 @utility leaf-win { border-radius: 32px 0 32px 0; }
 
-html { background: var(--bg); }
-body { min-height: 100dvh; color: var(--text); font-size: 16px; -webkit-font-smoothing: antialiased; }
+/* Celular: nada puede ensanchar la página y el navegador no agranda la letra por su cuenta
+   (Chrome en Android, Safari en iPhone). La letra del sistema sigue respetándose. */
+html { background: var(--bg); overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-height: 100dvh; overflow-x: clip; color: var(--text); font-size: 16px; overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+img, canvas, svg { max-width: 100%; }
+/* Márgenes laterales que respetan la muesca del iPhone en horizontal. */
+.safe-x { padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
+@media (min-width: 768px) { .safe-x { padding-left: max(1.5rem, env(safe-area-inset-left)); padding-right: max(1.5rem, env(safe-area-inset-right)); } }
 h1, h2, h3 { color: var(--title); }
 :focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 2px; }
 

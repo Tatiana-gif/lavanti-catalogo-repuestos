@@ -34,12 +34,12 @@ watch([messages, sending], () => log.value?.scrollTo({ top: log.value.scrollHeig
   <!-- Burbuja flotante sobre las vistas. En celular queda encima de la barra inferior. -->
   <Transition name="bubble">
     <aside v-if="open" id="chat-panel" aria-labelledby="chat-title" @keydown.esc="open = false"
-      class="leaf-win fixed right-3 bottom-[calc(9.5rem+env(safe-area-inset-bottom))] left-3 z-40 flex h-[min(32rem,calc(100dvh-15rem))] flex-col border border-line bg-surface shadow-[0_24px_60px_-20px_rgb(82_31_255/.45)] md:bottom-26 md:left-auto md:w-96 md:right-6 md:h-[min(34rem,calc(100dvh-10rem))]">
+      class="leaf-win fixed right-[max(0.75rem,env(safe-area-inset-right))] bottom-[calc(9.5rem+env(safe-area-inset-bottom))] left-[max(0.75rem,env(safe-area-inset-left))] z-40 flex h-[min(32rem,calc(100dvh-14.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom)))] min-h-64 flex-col border border-line bg-surface shadow-[0_24px_60px_-20px_rgb(82_31_255/.45)] sm:left-auto sm:w-96 md:right-[max(1.5rem,env(safe-area-inset-right))] md:bottom-26 md:h-[min(34rem,calc(100dvh-10rem))]">
       <header class="hero-dark shrink-0 overflow-hidden rounded-tl-[32px]">
         <FlowLines class="absolute inset-0 -z-10 h-full opacity-60" />
-        <div class="flex items-center justify-between gap-3 py-3 pr-2 pl-5">
+        <div class="flex items-center justify-between gap-3 py-2.5 pr-2 pl-4 sm:py-3 sm:pl-5">
           <div>
-            <h2 id="chat-title" class="text-lg font-extrabold">Asistente de repuestos</h2>
+            <h2 id="chat-title" class="text-base font-extrabold sm:text-lg">Asistente de repuestos</h2>
             <p class="text-xs text-[#c9c9d1]">Responde con el catálogo de ejemplo</p>
           </div>
           <button type="button" aria-label="Cerrar el asistente" class="grid size-11 cursor-pointer place-items-center rounded-full text-white transition-colors duration-250 hover:bg-white/15" @click="open = false">
@@ -48,7 +48,7 @@ watch([messages, sending], () => log.value?.scrollTo({ top: log.value.scrollHeig
         </div>
       </header>
 
-      <div ref="log" role="log" aria-live="polite" class="flex-1 space-y-3 overflow-y-auto p-4 text-[15px]">
+      <div ref="log" role="log" aria-live="polite" class="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3 text-[15px] sm:p-4">
         <p class="w-fit max-w-[88%] rounded-[18px_18px_18px_4px] bg-alt px-4 py-2.5">
           Hola. Pregúntame por referencias, precios, disponibilidad o compatibilidad de repuestos para lavadoras y secadoras.
         </p>
@@ -69,11 +69,11 @@ watch([messages, sending], () => log.value?.scrollTo({ top: log.value.scrollHeig
       </div>
 
       <p v-if="error" role="alert" class="px-5 text-sm font-semibold text-out">{{ error }}</p>
-      <form class="flex gap-2 border-t border-line p-3" @submit.prevent="ask(draft)">
+      <form class="flex gap-2 border-t border-line p-2.5 sm:p-3" @submit.prevent="ask(draft)">
         <label for="chat-input" class="sr-only">Tu pregunta</label>
         <input id="chat-input" ref="input" v-model="draft" maxlength="500" autocomplete="off" placeholder="Ej.: ¿hay presostato?"
-          class="leaf-btn min-h-11 min-w-0 flex-1 border border-line bg-bg px-4 transition-colors duration-250 hover:border-accent" />
-        <button type="submit" :disabled="sending" class="btn btn-primary">Enviar <span class="arrow" aria-hidden="true">→</span></button>
+          class="leaf-btn min-h-11 min-w-0 flex-1 border border-line bg-bg px-3 text-base transition-colors duration-250 hover:border-accent sm:px-4" />
+        <button type="submit" :disabled="sending" class="btn btn-primary shrink-0 px-4">Enviar <span class="arrow max-[359px]:hidden" aria-hidden="true">→</span></button>
       </form>
       <!-- Cola de la burbuja, apuntando al botón. -->
       <span aria-hidden="true" class="absolute right-11 -bottom-2 size-4 rotate-45 border-r border-b border-line bg-surface" />
@@ -81,7 +81,7 @@ watch([messages, sending], () => log.value?.scrollTo({ top: log.value.scrollHeig
   </Transition>
 
   <button type="button" :aria-expanded="open" aria-controls="chat-panel" :aria-label="open ? 'Cerrar el asistente' : 'Preguntar al asistente'" @click="open = !open"
-    class="fixed right-5 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 grid size-16 cursor-pointer place-items-center rounded-full bg-accent-btn text-on-accent shadow-[0_12px_28px_-10px_rgb(82_31_255/.7)] transition duration-250 ease-(--ease) md:right-6 md:bottom-6 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:bg-[#521fff] [@media(hover:hover)]:hover:shadow-[0_16px_32px_-10px_rgb(82_31_255/.8)]">
+    class="fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 grid size-16 cursor-pointer place-items-center rounded-full bg-accent-btn text-on-accent shadow-[0_12px_28px_-10px_rgb(82_31_255/.7)] transition duration-250 ease-(--ease) md:right-[max(1.5rem,env(safe-area-inset-right))] md:bottom-[max(1.5rem,env(safe-area-inset-bottom))] [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:bg-[#521fff] [@media(hover:hover)]:hover:shadow-[0_16px_32px_-10px_rgb(82_31_255/.8)]">
     <svg viewBox="0 0 24 24" class="size-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path v-if="open" d="M6 6l12 12M18 6 6 18" />
       <path v-else d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4.1A8 8 0 1 1 20 12ZM8.5 12h.01M12 12h.01M15.5 12h.01" />

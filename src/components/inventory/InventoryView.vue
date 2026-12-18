@@ -34,7 +34,7 @@ onMounted(loadMovements)
 <template>
   <section aria-labelledby="inventory-title">
     <div class="hero-dark leaf-win overflow-hidden">
-      <div class="px-6 pt-6 sm:px-8 sm:pt-8">
+      <div class="px-5 pt-5 sm:px-8 sm:pt-8">
         <h1 id="inventory-title" class="text-3xl font-extrabold tracking-tight sm:text-4xl">Inventario</h1>
         <p class="mt-1 max-w-prose text-[#c9c9d1]">Revisa niveles frente al mínimo y registra salidas o ajustes.</p>
       </div>
@@ -43,13 +43,13 @@ onMounted(loadMovements)
 
     <LoadState :loading="loading" :error="error" @retry="load">
       <dl class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div v-for="s in summary" :key="s.label" class="leaf-card border border-line bg-surface p-4">
+        <div v-for="s in summary" :key="s.label" class="leaf-card min-w-0 border border-line bg-surface p-3.5 sm:p-4">
           <dt class="text-sm font-semibold text-muted">{{ s.label }}</dt>
-          <dd class="mt-1 text-3xl font-extrabold text-title tabular-nums" :class="s.tone">{{ s.value }}</dd>
+          <dd class="mt-1 text-2xl font-extrabold text-title tabular-nums sm:text-3xl" :class="s.tone">{{ s.value }}</dd>
         </div>
       </dl>
 
-      <div class="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div class="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-3">
             <h2 class="text-xl font-extrabold">Productos</h2>

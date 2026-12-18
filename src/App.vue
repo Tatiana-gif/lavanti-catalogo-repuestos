@@ -14,7 +14,7 @@ const { view } = useView()
   <a href="#main" class="sr-only z-50 bg-surface p-3 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">Saltar al contenido</a>
   <AppHeader />
   <!-- El espacio inferior evita que el botón del asistente tape el final del contenido. -->
-  <main id="main" class="mx-auto max-w-7xl px-4 pt-8 pb-44 md:px-6 md:pb-28">
+  <main id="main" class="safe-x mx-auto max-w-7xl pt-6 pb-[calc(10rem+env(safe-area-inset-bottom))] sm:pt-8 md:pb-28">
     <Transition name="fade" mode="out-in">
       <CatalogView v-if="view === 'catalogo'" />
       <InventoryView v-else />

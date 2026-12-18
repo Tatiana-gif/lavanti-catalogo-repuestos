@@ -21,7 +21,7 @@ const views: { id: View; label: string }[] = [
   </nav>
 
   <nav v-else aria-label="Secciones"
-    class="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
+    class="fixed inset-x-0 bottom-0 z-30 safe-x grid grid-cols-2 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]">
     <a v-for="v in views" :key="v.id" :href="`#${v.id}`" :aria-current="view === v.id ? 'page' : undefined" @click.prevent="go(v.id)"
       class="flex min-h-16 flex-col items-center justify-center gap-1 text-xs font-semibold transition-colors duration-250 hover:text-accent-strong"
       :class="view === v.id ? 'text-accent-strong' : 'text-muted'">
