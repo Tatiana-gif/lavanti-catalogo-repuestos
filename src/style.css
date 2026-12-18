@@ -83,6 +83,7 @@ h1, h2, h3 { color: var(--title); }
 }
 
 /* Burbuja del asistente: crece desde el botón flotante. */
+@media (max-width: 767px) { html.chat-open { overflow: hidden; } }
 .bubble-enter-active, .bubble-leave-active { transition: transform .4s var(--ease), opacity .25s var(--ease); transform-origin: bottom right; }
 .bubble-enter-from, .bubble-leave-to { opacity: 0; transform: translateY(16px) scale(.94); }
 @keyframes typing { 50% { opacity: .3; } }

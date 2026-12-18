@@ -5,9 +5,11 @@ import InventoryView from './components/inventory/InventoryView.vue'
 import AppFooter from './components/layout/AppFooter.vue'
 import AppHeader from './components/layout/AppHeader.vue'
 import AppNav from './components/layout/AppNav.vue'
+import { ref } from 'vue'
 import { useView } from './composables/useView'
 
 const { view } = useView()
+const chatOpen = ref(false)
 </script>
 
 <template>
@@ -21,6 +23,7 @@ const { view } = useView()
     </Transition>
     <AppFooter />
   </main>
-  <ChatWidget />
-  <AppNav variant="bottom" class="md:hidden" />
+  <ChatWidget v-model:open="chatOpen" />
+  <!-- En celular, con el chat abierto, la barra inferior se oculta para no taparlo. -->
+  <AppNav v-show="!chatOpen" variant="bottom" class="md:hidden" />
 </template>

@@ -3,7 +3,7 @@ import { nextTick, ref, useTemplateRef, watch } from 'vue'
 import { useChat } from '../../composables/useChat'
 import FlowLines from '../inventory/FlowLines.vue'
 
-const open = ref(false)
+const open = defineModel<boolean>('open', { required: true })
 const draft = ref('')
 const { messages, sending, error, send } = useChat()
 const input = useTemplateRef<HTMLInputElement>('input')
@@ -14,6 +14,8 @@ const suggestions = ['¿Qué está agotado?', '¿Qué repuestos hay para secador
 // Al abrir, el foco va al campo; al cerrar, vuelve al botón que lo abrió.
 let opener: HTMLElement | null = null
 watch(open, async (value) => {
+  // En celular el chat ocupa la pantalla: se bloquea el desplazamiento de la página de atrás.
+  document.documentElement.classList.toggle('chat-open', value)
   if (value) opener = document.activeElement as HTMLElement | null
   await nextTick()
   if (value) input.value?.focus()
@@ -31,11 +33,11 @@ watch([messages, sending], () => log.value?.scrollTo({ top: log.value.scrollHeig
 </script>
 
 <template>
-  <!-- Burbuja flotante sobre las vistas. En celular queda encima de la barra inferior. -->
+  <!-- En computador, burbuja sobre las vistas; en celular, pantalla completa que se ajusta al teclado. -->
   <Transition name="bubble">
     <aside v-if="open" id="chat-panel" aria-labelledby="chat-title" @keydown.esc="open = false"
-      class="leaf-win fixed right-[max(0.75rem,env(safe-area-inset-right))] bottom-[calc(9.5rem+env(safe-area-inset-bottom))] left-[max(0.75rem,env(safe-area-inset-left))] z-40 flex h-[min(32rem,calc(100dvh-14.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom)))] min-h-64 flex-col border border-line bg-surface shadow-[0_24px_60px_-20px_rgb(82_31_255/.45)] sm:left-auto sm:w-96 md:right-[max(1.5rem,env(safe-area-inset-right))] md:bottom-26 md:h-[min(34rem,calc(100dvh-10rem))]">
-      <header class="hero-dark shrink-0 overflow-hidden rounded-tl-[32px]">
+      class="fixed inset-0 z-50 flex flex-col bg-surface pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] md:inset-auto md:right-[max(1.5rem,env(safe-area-inset-right))] md:bottom-26 md:z-40 md:h-[min(34rem,calc(100dvh-10rem))] md:w-96 md:rounded-[32px_0_32px_0] md:border md:border-line md:pt-0 md:pb-0 md:shadow-[0_24px_60px_-20px_rgb(82_31_255/.45)]">
+      <header class="hero-dark shrink-0 overflow-hidden md:rounded-tl-[32px]">
         <FlowLines class="absolute inset-0 -z-10 h-full opacity-60" />
         <div class="flex items-center justify-between gap-3 py-2.5 pr-2 pl-4 sm:py-3 sm:pl-5">
           <div>
@@ -76,11 +78,12 @@ watch([messages, sending], () => log.value?.scrollTo({ top: log.value.scrollHeig
         <button type="submit" :disabled="sending" class="btn btn-primary shrink-0 px-4">Enviar <span class="arrow max-[359px]:hidden" aria-hidden="true">→</span></button>
       </form>
       <!-- Cola de la burbuja, apuntando al botón. -->
-      <span aria-hidden="true" class="absolute right-11 -bottom-2 size-4 rotate-45 border-r border-b border-line bg-surface" />
+      <span aria-hidden="true" class="absolute right-11 -bottom-2 size-4 max-md:hidden rotate-45 border-r border-b border-line bg-surface" />
     </aside>
   </Transition>
 
   <button type="button" :aria-expanded="open" aria-controls="chat-panel" :aria-label="open ? 'Cerrar el asistente' : 'Preguntar al asistente'" @click="open = !open"
+    :class="{ 'max-md:hidden': open }"
     class="fixed right-[max(1.25rem,env(safe-area-inset-right))] bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 grid size-16 cursor-pointer place-items-center rounded-full bg-accent-btn text-on-accent shadow-[0_12px_28px_-10px_rgb(82_31_255/.7)] transition duration-250 ease-(--ease) md:right-[max(1.5rem,env(safe-area-inset-right))] md:bottom-[max(1.5rem,env(safe-area-inset-bottom))] [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:bg-[#521fff] [@media(hover:hover)]:hover:shadow-[0_16px_32px_-10px_rgb(82_31_255/.8)]">
     <svg viewBox="0 0 24 24" class="size-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path v-if="open" d="M6 6l12 12M18 6 6 18" />
